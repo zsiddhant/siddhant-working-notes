@@ -5,6 +5,9 @@ public
 prof
 tsconfig.tsbuildinfo
 .obsidian
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.trash/
 .quartz-cache
 private/
 .replit
