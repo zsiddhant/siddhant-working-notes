@@ -7,7 +7,7 @@ tags:
 draft: false
 ---
 
-# ## **Background**
+# **Background**
 
 Yesterday, I was speaking to a friend who was exploring what he could build as a one-stop solution for enterprises looking to build their first version of an AI Software Factory.
 
