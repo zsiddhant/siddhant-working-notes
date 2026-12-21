@@ -4,6 +4,7 @@ description: A small example showing how notes can be written and linked in this
 tags:
   - sample
   - getting-started
+draft: true
 ---
 
 # A sample note

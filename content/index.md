@@ -2,6 +2,11 @@
 title: Siddhant's Notes
 ---
 
-Welcome to my notes. This is a personal knowledge garden: a collection of ideas, references, and things I’m learning.
+# Welcome to my notes.
 
-Notes are works in progress and may change over time. Start exploring with the navigation or search.
+A personal space to think, learn, and connect ideas — notes on books, systems, and the things I’m curious about.
+
+## Featured Notes
+
+- **[[Building an AI Software Factory - What Can Really Be Standardised?|Building an AI software factory: what can really be standardised?]]**  
+  Where can teams share tools, and where does each company’s development process need a different approach?
