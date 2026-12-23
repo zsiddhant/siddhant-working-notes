@@ -39,7 +39,11 @@ body:has(.journal-header) {
     .journal-content :is(article, p, li, h1, h2, h3, h4, h5, h6, a, .content-meta) {
       font-family: var(--bodyFont);
     }
+    .journal-content :is(article, p, li, h1, h2, h3, h4, h5, h6, a, .content-meta) {
+      color: var(--darkgray);
+    }
     .article-title, article h1 {
+      color: var(--dark);
       font-size: 1.875rem;
       line-height: 1.18;
       font-weight: 600;
