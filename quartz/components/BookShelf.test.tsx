@@ -1,0 +1,56 @@
+import test, { describe } from "node:test"
+import assert from "node:assert"
+import { render } from "preact-render-to-string"
+import { BookShelf, findBooks } from "./BookShelf"
+
+const note = (slug: string, tags: string[], created: string, extra = {}) => ({
+  slug,
+  dates: { created: new Date(created) },
+  frontmatter: { title: slug, tags, ...extra },
+})
+
+const shelf = (allFiles: unknown[], serve = false) =>
+  render(
+    BookShelf({
+      allFiles,
+      fileData: { slug: "bookshelf" },
+      ctx: { argv: { serve } },
+    } as never),
+  )
+
+describe("BookShelf", () => {
+  test("lists only notes tagged book, newest first", () => {
+    const files = [
+      note("old", ["book"], "2025-01-01"),
+      note("article", ["ai"], "2026-02-01"),
+      note("new", ["book", "ai"], "2026-01-01"),
+    ]
+    assert.deepStrictEqual(
+      findBooks(files as never).map((b) => b.slug),
+      ["new", "old"],
+    )
+  })
+
+  test("links a cover to its review and shows author and takeaway", () => {
+    const html = shelf([
+      note("books/range", ["book"], "2026-01-01", { author: ["A", "B"], description: "Short." }),
+    ])
+    assert.match(html, /href="\.\/books\/range"/)
+    assert.match(html, /A, B/)
+    assert.match(html, /Short\./)
+  })
+
+  test("keeps a book's color when a newer one is added", () => {
+    const old = note("old", ["book"], "2025-01-01")
+    const color = (html: string) => html.match(/data-color="(\d)" href="\.\/old"/)?.[1]
+    const before = color(shelf([old]))
+    assert.ok(before)
+    assert.strictEqual(color(shelf([old, note("new", ["book"], "2026-01-01")])), before)
+  })
+
+  test("shows sample books only in the local preview, until a review exists", () => {
+    assert.match(shelf([], true), /Sample books/)
+    assert.doesNotMatch(shelf([]), /Thinking in Systems/)
+    assert.doesNotMatch(shelf([note("a", ["book"], "2026-01-01")], true), /Sample books/)
+  })
+})

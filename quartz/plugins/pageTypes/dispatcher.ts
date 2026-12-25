@@ -557,6 +557,10 @@ export const PageTypeDispatcher: QuartzEmitterPlugin<Partial<DispatcherOptions>>
         }
       }
 
+      // The bookshelf lists other notes, so any change to them can change it
+      const bookshelf = "bookshelf" as FullSlug
+      if (currentSlugs.has(bookshelf)) changedSlugs.add(bookshelf)
+
       // Phase 1: Generate all virtual pages first so their data is available in allFiles
       const virtualEntries = await generateVirtualPages(
         pageTypes,
