@@ -8,6 +8,9 @@ A personal space to think, learn, and connect ideas — notes on books, systems,
 
 ## Featured Notes
 
+- **[[Improving Agentic Code Review|Agentic code review]]**  
+  How to use your old PR comments to write a first `REVIEW.md` for your agentic code review.
+
 - **[[Building Your Own Agent Harness|Building your own agent harness]]**  
   The main components of an agent harness, and how I built each one on top of Claude and Codex.
 

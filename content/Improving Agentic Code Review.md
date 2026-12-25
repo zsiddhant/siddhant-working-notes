@@ -3,6 +3,7 @@ title: Agentic Code Review
 description:
 tags:
   - codereview
+  - ai
 draft: false
 ---
 
