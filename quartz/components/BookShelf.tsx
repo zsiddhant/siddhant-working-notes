@@ -1,5 +1,5 @@
 import { QuartzPluginData } from "../plugins/vfile"
-import { FullSlug, resolveRelative } from "../util/path"
+import { FullSlug, joinSegments, pathToRoot, resolveRelative } from "../util/path"
 import { QuartzComponentProps } from "./types"
 
 const BOOK_TAG = "book"
@@ -9,6 +9,8 @@ interface Book {
   title: string
   author?: string
   takeaway?: string
+  /** Cover image path inside the content folder; books without one get a drawn cover */
+  image?: string
   slug?: FullSlug
 }
 
@@ -37,6 +39,7 @@ export function findBooks(allFiles: QuartzPluginData[]): Book[] {
       title: file.frontmatter!.title,
       author: toText(file.frontmatter!.author),
       takeaway: toText(file.frontmatter!.description),
+      image: toText(file.frontmatter!["book-cover"]),
       slug: file.slug!,
     }))
 }
@@ -56,10 +59,15 @@ export function BookShelf({ allFiles, fileData, ctx }: QuartzComponentProps) {
         </p>
       )}
       <ul class="book-grid">
-        {books.map(({ title, author, takeaway, slug }, i) => {
+        {books.map(({ title, author, takeaway, image, slug }, i) => {
           // Count from the oldest book, so adding a review doesn't recolour the others
           const color = (books.length - 1 - i) % COVER_COLORS
-          const cover = (
+          const cover = image ? (
+            <img
+              src={joinSegments(pathToRoot(fileData.slug!), image)}
+              alt={author ? `${title} by ${author}` : title}
+            />
+          ) : (
             <>
               <span class="book-title">{title}</span>
               {author && <span class="book-author">{author}</span>}

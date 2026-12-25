@@ -2,6 +2,7 @@
 title: Yellowface
 author: R. F. Kuang
 description: You'll be hooked, yet you probably won't like a single character.
+book-cover: images/books/yellowface.jpg
 date:
 tags:
   - book

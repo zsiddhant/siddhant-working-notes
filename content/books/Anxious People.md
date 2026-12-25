@@ -2,6 +2,7 @@
 title: Anxious People
 author: Fredrik Backman
 description: One of the best books to get out of a reader's slump.
+book-cover: images/books/anxious-people.jpg
 date:
 tags:
   - book

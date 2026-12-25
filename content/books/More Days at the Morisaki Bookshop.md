@@ -2,6 +2,7 @@
 title: More Days at the Morisaki Bookshop
 author: Satoshi Yagisawa
 description: It feels like a cool breeze on a hot summer day.
+book-cover: images/books/more-days-at-the-morisaki-bookshop.jpg
 date:
 tags:
   - book

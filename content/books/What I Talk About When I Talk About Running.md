@@ -2,6 +2,7 @@
 title: What I Talk About When I Talk About Running
 author: Haruki Murakami
 description: Felt like you are talking to a fellow runner friend.
+book-cover: images/books/what-i-talk-about-when-i-talk-about-running.jpg
 date:
 tags:
   - book

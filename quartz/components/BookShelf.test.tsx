@@ -40,6 +40,16 @@ describe("BookShelf", () => {
     assert.match(html, /Short\./)
   })
 
+  test("shows the cover image when a note has one, else a drawn cover", () => {
+    const html = shelf([
+      note("a", ["book"], "2026-01-01", { author: "B", "book-cover": "images/books/a.jpg" }),
+      note("c", ["book"], "2025-01-01"),
+    ])
+    assert.match(html, /<img src="\.\/images\/books\/a\.jpg" alt="a by B"/)
+    assert.strictEqual(html.match(/<img/g)?.length, 1)
+    assert.match(html, /class="book-title">c</)
+  })
+
   test("keeps a book's color when a newer one is added", () => {
     const old = note("old", ["book"], "2025-01-01")
     const color = (html: string) => html.match(/data-color="(\d)" href="\.\/old"/)?.[1]

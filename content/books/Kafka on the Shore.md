@@ -2,6 +2,7 @@
 title: Kafka on the Shore
 author: Haruki Murakami
 description: One of the most confusing, mind-boggling, controversial, and wild rides.
+book-cover: images/books/kafka-on-the-shore.jpg
 date:
 tags:
   - book
