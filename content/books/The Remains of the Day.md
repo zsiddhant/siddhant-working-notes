@@ -2,6 +2,7 @@
 title: The Remains of the Day
 author: Kazuo Ishiguro
 description: A butler looks back on his years at Darlington Hall, and on what he left unsaid to Miss Kenton.
+book-cover: images/books/the-remains-of-the-day.jpg
 date:
 tags:
   - book
