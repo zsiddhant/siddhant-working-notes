@@ -28,6 +28,8 @@ body:has(.journal-header) {
     article h1 { margin: 0; color: inherit; font-size: clamp(2.4rem, 5vw, 3.5rem); font-weight: 500; line-height: 1.1; }
     article p { margin: 1.25rem 0 0; color: inherit; font-size: 1.25rem; line-height: 1.55; }
     article::after { content: ""; display: block; width: 2.4rem; border-top: 2px solid #587ba2; margin: 1.75rem 0 2.75rem; }
+    .book-section + .book-section { margin-top: 3.5rem; }
+    .book-section h2 { margin: 0 0 1.5rem; color: inherit; font-family: Georgia, "Times New Roman", serif; font-size: 1.6rem; font-weight: normal; font-style: italic; }
     .book-note { margin: 0 0 1.75rem; color: #566475; font-style: italic; }
     .book-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(8.75rem, 22vw, 13.75rem), 1fr));

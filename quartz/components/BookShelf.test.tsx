@@ -58,6 +58,22 @@ describe("BookShelf", () => {
     assert.strictEqual(color(shelf([old, note("new", ["book"], "2026-01-01")])), before)
   })
 
+  test("puts books marked as reading in their own section on top, without a link", () => {
+    const html = shelf([
+      note("done", ["book"], "2026-01-01"),
+      note("now", ["book"], "2025-01-01", { status: "reading" }),
+    ])
+    const [current, reviewed] = html.split("Read and reviewed")
+    assert.match(current, /Currently reading.*>now</)
+    assert.doesNotMatch(current, /href/)
+    assert.match(reviewed, /href="\.\/done"/)
+    assert.doesNotMatch(reviewed, />now</)
+  })
+
+  test("leaves out the reading section when no book is marked as reading", () => {
+    assert.doesNotMatch(shelf([note("done", ["book"], "2026-01-01")]), /<h2>/)
+  })
+
   test("shows sample books only in the local preview, until a review exists", () => {
     assert.match(shelf([], true), /Sample books/)
     assert.doesNotMatch(shelf([]), /Thinking in Systems/)
