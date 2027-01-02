@@ -12,8 +12,8 @@ interface Book {
   /** Cover image path inside the content folder; books without one get a drawn cover */
   image?: string
   slug?: FullSlug
-  /** Set by `status: reading` in the note; such books have no review to link to yet */
-  reading?: boolean
+  /** `reading` or `read` while the note has no review to link to; left out once it has one */
+  status?: string
 }
 
 /** Shown only in the local preview, and only until the first note tagged `book` exists. */
@@ -43,14 +43,14 @@ export function findBooks(allFiles: QuartzPluginData[]): Book[] {
       takeaway: toText(file.frontmatter!.description),
       image: toText(file.frontmatter!["book-cover"]),
       slug: file.slug!,
-      reading: toText(file.frontmatter!.status)?.trim().toLowerCase() === "reading",
+      status: toText(file.frontmatter!.status)?.trim().toLowerCase(),
     }))
 }
 
 function BookGrid({ books, pageSlug }: { books: Book[]; pageSlug: FullSlug }) {
   return (
     <ul class="book-grid">
-      {books.map(({ title, author, takeaway, image, slug, reading }, i) => {
+      {books.map(({ title, author, takeaway, image, slug, status }, i) => {
         // Count from the oldest book, so adding a review doesn't recolour the others
         const color = (books.length - 1 - i) % COVER_COLORS
         const cover = image ? (
@@ -66,7 +66,7 @@ function BookGrid({ books, pageSlug }: { books: Book[]; pageSlug: FullSlug }) {
         )
         return (
           <li>
-            {slug && !reading ? (
+            {slug && status !== "reading" && status !== "read" ? (
               <a class="book-cover" data-color={color} href={resolveRelative(pageSlug, slug)}>
                 {cover}
               </a>
@@ -85,10 +85,10 @@ function BookGrid({ books, pageSlug }: { books: Book[]; pageSlug: FullSlug }) {
 
 export function BookShelf({ allFiles, fileData, ctx }: QuartzComponentProps) {
   const found = findBooks(allFiles)
-  const reading = found.filter((book) => book.reading)
-  const reviewed = found.filter((book) => !book.reading)
+  const reading = found.filter((book) => book.status === "reading")
+  const read = found.filter((book) => book.status !== "reading")
   const showSamples = found.length === 0 && ctx.argv.serve
-  const books = showSamples ? SAMPLE_BOOKS : reviewed
+  const books = showSamples ? SAMPLE_BOOKS : read
   const pageSlug = fileData.slug!
 
   return (
@@ -100,7 +100,7 @@ export function BookShelf({ allFiles, fileData, ctx }: QuartzComponentProps) {
         </section>
       )}
       <section class="book-section">
-        {reading.length > 0 && <h2>Read and reviewed</h2>}
+        {reading.length > 0 && <h2>Read</h2>}
         {showSamples && (
           <p class="book-note">
             Sample books, shown only in the local preview. Tag a note “{BOOK_TAG}” to replace them.
@@ -109,7 +109,7 @@ export function BookShelf({ allFiles, fileData, ctx }: QuartzComponentProps) {
         {books.length > 0 ? (
           <BookGrid books={books} pageSlug={pageSlug} />
         ) : (
-          <p class="book-note">No reviews here yet.</p>
+          <p class="book-note">No books here yet.</p>
         )}
       </section>
     </>

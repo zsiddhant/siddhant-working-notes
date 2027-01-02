@@ -63,11 +63,17 @@ describe("BookShelf", () => {
       note("done", ["book"], "2026-01-01"),
       note("now", ["book"], "2025-01-01", { status: "reading" }),
     ])
-    const [current, reviewed] = html.split("Read and reviewed")
+    const [current, read] = html.split("<h2>Read</h2>")
     assert.match(current, /Currently reading.*>now</)
     assert.doesNotMatch(current, /href/)
-    assert.match(reviewed, /href="\.\/done"/)
-    assert.doesNotMatch(reviewed, />now</)
+    assert.match(read, /href="\.\/done"/)
+    assert.doesNotMatch(read, />now</)
+  })
+
+  test("lists a book marked as read with the reviews, without a link", () => {
+    const html = shelf([note("done", ["book"], "2026-01-01", { status: "read" })])
+    assert.match(html, />done</)
+    assert.doesNotMatch(html, /href|Currently reading/)
   })
 
   test("leaves out the reading section when no book is marked as reading", () => {
