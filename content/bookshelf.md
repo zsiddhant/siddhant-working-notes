@@ -1,8 +1,8 @@
 ---
 title: BookShelf
-description: Books I have read and reviewed.
+description: Books I'm currently reading, and ones I have read and reviewed.
 ---
 
 # BookShelf
 
-Books I have read and reviewed.
+Books I'm currently reading, and ones I have read and reviewed.
