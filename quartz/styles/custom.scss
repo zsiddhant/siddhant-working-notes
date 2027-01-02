@@ -7,7 +7,9 @@ body:has(.journal-header) {
     font-family: Georgia, "Times New Roman", serif;
     color: #202630;
     article, p, li, h1, h2, a, strong { font-family: Georgia, "Times New Roman", serif; color: inherit; }
+    .markdown-preview-view { color: inherit; }
     a { background: transparent; text-decoration: none; }
+    code { background: #e8eef5; color: inherit; }
     a:hover { text-decoration: underline; }
     article { max-width: 42rem; margin: auto; padding: clamp(3rem, 8vw, 6rem) 1.5rem; }
     h1 { margin: 0; font-size: clamp(2.4rem, 5vw, 3.7rem); font-weight: 500; line-height: 1.1; }
@@ -24,7 +26,7 @@ body:has(.journal-header) {
     color: #202630;
     .journal-content { box-sizing: border-box; max-width: 51rem; margin: auto; padding: clamp(2.5rem, 6vw, 4.5rem) 1.5rem 4.5rem; }
     article { color: inherit; }
-    .markdown-preview-view { max-width: none; }
+    .markdown-preview-view { max-width: none; color: inherit; }
     article h1 { margin: 0; color: inherit; font-size: clamp(2.4rem, 5vw, 3.5rem); font-weight: 500; line-height: 1.1; }
     article p { margin: 1.25rem 0 0; color: inherit; font-size: 1.25rem; line-height: 1.55; }
     article::after { content: ""; display: block; width: 2.4rem; border-top: 2px solid #587ba2; margin: 1.75rem 0 2.75rem; }
